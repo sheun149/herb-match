@@ -3,31 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>herb-match · 시안 3종</title>
-<meta name="theme-color" content="#0B1016">
+<title>herb-match · 3안 v2</title>
+<meta name="theme-color" content="#1E293B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v2.css">
+<style>.view, .v3 { height: 100%; }</style>
 </head>
-<body>
+<body class="stage">
 <div class="chrome">
-  <div class="chrome-brand"><span class="dot"></span>herb-match <em>시안 검토</em></div>
-  <div class="chrome-switch" role="tablist" aria-label="시안 선택">
-    <button type="button" data-go="1" class="is-on" role="tab">1안</button>
-    <button type="button" data-go="2" role="tab">2안</button>
-    <button type="button" data-go="3" role="tab">3안</button>
+  <div class="chrome-brand"><span class="dot"></span>herb-match <em>3안 v2 · 100처방</em></div>
+  <a class="chrome-back" href="../">← 시안 안내</a>
+</div>
+<div id="stage">
+  <div class="phone">
+    <section class="view v3" id="v3" aria-label="3안 v2 퀵 매처"></section>
   </div>
 </div>
-<main id="stage">
-  <section class="view v1" id="v1" aria-label="1안 클리니컬 스텝 매처"></section>
-  <section class="view v2" id="v2" hidden aria-label="2안 한방 아포테카리 약전"></section>
-  <section class="view v3" id="v3" hidden aria-label="3안 퀵 매처 감별 보드"></section>
-</main>
 <script src="data.js"></script>
-<script src="d1.js"></script>
-<script src="d2.js"></script>
-<script src="d3.js"></script>
-<script src="shell.js"></script>
+<script src="v2.js"></script>
 </body>
 </html>

@@ -5,30 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>herb-match · 시안 검토</title>
 <style>
-  html,body{height:100%;margin:0;word-break:keep-all;overflow-wrap:break-word;background:#0B1016;color:#E6EDF3;font-family:'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;display:grid;place-items:center}
-  .wrap{width:min(560px,90vw);padding:40px 0}
+  html,body{min-height:100%;margin:0;word-break:keep-all;overflow-wrap:break-word;background:#0B1016;color:#E6EDF3;font-family:'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif}
+  .wrap{width:min(590px,90vw);margin:0 auto;padding:64px 0 72px}
   .k{font-size:11px;letter-spacing:.22em;color:#6B7987;font-weight:700}
-  h1{font-size:31px;line-height:1.24;letter-spacing:-.035em;margin:10px 0 8px;font-weight:800}
-  h1 span{color:#4E9C77;font-size:22px;vertical-align:3px}
-  p{font-size:13.5px;line-height:1.7;color:#9AA7B4;margin:0 0 22px}
-  .links{display:grid;gap:8px}
-  a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#E6EDF3;background:#141C24;border:1px solid #202B36;border-radius:12px;padding:14px 16px;font-size:14px;font-weight:600;transition:.15s}
-  a:hover{border-color:#3F8F6B;background:#16211D}
-  a em{font-style:normal;font-size:11px;color:#7C8B9B;font-weight:400}
-  .note{margin-top:24px;font-size:11.5px;color:#64717F;line-height:1.7;border-top:1px solid #1C2530;padding-top:16px}
+  h1{font-size:32px;line-height:1.22;letter-spacing:-.04em;margin:10px 0 10px;font-weight:800}
+  h1 span{color:#4E9C77}
+  p{font-size:13.5px;line-height:1.75;color:#9AA7B4;margin:0 0 18px}
+  .cta{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#06231A;background:#34D399;border-radius:14px;padding:17px 18px;font-size:15px;font-weight:800;letter-spacing:-.02em;margin:6px 0 26px}
+  .cta em{font-style:normal;font-size:11px;font-weight:600;color:#0B5B45}
+  ul{margin:0 0 22px;padding:0 0 0 2px;list-style:none}
+  li{position:relative;padding-left:18px;font-size:13px;line-height:1.8;color:#B7C3CF}
+  li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:#3F8F6B}
+  li b{color:#E6EDF3;font-weight:700}
+  .note{font-size:11.5px;color:#64717F;line-height:1.8;border-top:1px solid #1C2530;padding-top:16px;margin-top:6px}
+  .note b{color:#8A98A8;font-weight:600}
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="k">HERB-MATCH · DESIGN PREVIEW</div>
-    <h1>한약 처방 매칭 <span>·</span> 변증 사전</h1>
-    <p>디자인 시안 3종을 먼저 검토하는 페이지입니다. 시안을 고르면 그 방향으로 실제 앱을 만듭니다.</p>
-    <div class="links">
-      <a href="./preview/#1">1안 · 클리니컬 스텝 매처 <em>문진 → 결과 카드</em></a>
-      <a href="./preview/#2">2안 · 한방 아포테카리 약전 <em>필터 → 약전 에디토리얼</em></a>
-      <a href="./preview/#3">3안 · 퀵 매처 감별 보드 <em>태그 → 실시간 순위 · 1:1</em></a>
+    <h1>한약 처방 사전 <span>·</span> 100처방</h1>
+    <p>3안(퀵 매처)의 수정 시안입니다. 증상을 옆으로 넘기지 않아도 되도록 셀렉터를 다시 짰고, 별표2 100처방을 모두 채웠습니다. 이 페이지는 검토용 프리뷰이며 최종 앱이 아닙니다.</p>
+    <a class="cta" href="./preview/">3안 v2 시안 열기 <em>390 × 844</em></a>
+    <ul>
+      <li><b>100처방 전량</b> — 「한약처방의 종류 및 조제방법에 관한 규정」 별표2의 100처방 + 임상 다용 4처방(백처방 외 뱃지). 구성·용법은 별표2 원문.</li>
+      <li><b>가로 스크롤 제거</b> — 증상을 7개 카테고리 탭으로 나누고, 칩은 줄바꿈으로만 배치. 옆으로 넘기는 동작 없음.</li>
+      <li><b>실시간 순위</b> — 칩을 누르는 즉시 표지 일치·한열로 점수가 바뀝니다.</li>
+      <li><b>1:1 감별</b> — 두 처방을 체크하면 표지·군약·한열·복용·주의를 나란히 비교.</li>
+    </ul>
+    <div class="note">
+      데이터 출처 — 보건복지부 고시 「한약처방의 종류 및 조제방법에 관한 규정」 별표2(제4조 제2항 관련) 100처방.<br>
+      병리·응용·주의 해설은 학습용 정리이며 진단·처방 도구가 아닙니다. 지침서는 처방 가감을 인정하지 않습니다.
     </div>
-    <div class="note">샘플 데이터 15처방 · 보건복지부 고시 별표2 100처방 대조. 변증 학습용 시안이며 진단·처방 도구가 아닙니다.</div>
   </div>
 </body>
 </html>

@@ -17,4 +17,8 @@
     if (e.key === '1' || e.key === '2' || e.key === '3') go(Number(e.key), true);
   });
   window.hmGo = go;
+  window.addEventListener('hashchange', () => {
+    const n = parseInt((location.hash || '').replace('#', ''), 10);
+    if (n >= 1 && n <= 3) go(n, false);
+  });
 })();

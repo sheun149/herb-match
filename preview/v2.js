@@ -4,7 +4,7 @@
   const root = document.getElementById('v3');
   if (!root) return;
 
-  const S = { syms: new Set(), cat: '인기', hy: '', only100: false, q: '', compare: [], detail: null, drawer: false, collapsed: false };
+  const S = { syms: new Set(), cat: '인기', hy: '', only100: false, onlyOtc: false, q: '', compare: [], detail: null, drawer: false, collapsed: false };
 
   const status = `
     <div class="stbar">
@@ -47,7 +47,8 @@
     <div class="hm-tools">
       <span class="hm-cnt">결과 <b id="hmcnt">104</b></span>
       <span class="sp"></span>
-      <button type="button" data-a="only100" id="hmonly">100처방만</button>
+      <button type="button" data-a="only100" id="hmonly">백처방만</button>
+      <button type="button" data-a="onlyotc" id="hmonlyotc">OTC만</button>
       <div class="hm-seg" id="hmseg">
         <button type="button" data-a="hy" data-id="" class="on">전체</button>
         <button type="button" data-a="hy" data-id="한">한</button>
@@ -109,7 +110,7 @@
     let rows = scored
       ? HM.rank(selection())
       : HM.FORMULAS.map((f, i) => ({ f, idx: i, total: 0, matched: [], primaryHits: 0, hanFit: 'mid', alerts: [], stop: false }));
-    rows = rows.filter(r => (!S.only100 || r.f.m100) && (!S.hy || r.f.hy === S.hy));
+    rows = rows.filter(r => (!S.only100 || r.f.m100) && (!S.onlyOtc || r.f.otc) && (!S.hy || r.f.hy === S.hy));
     const q = S.q.trim();
     if (q) {
       rows = rows.filter(r => [r.f.name, r.f.hanja, r.f.sub, r.f.signature, r.f.core, r.f.cat]
@@ -188,7 +189,7 @@
       <div class="sh-head">
         <div class="sh-nav">
           <button type="button" data-a="close-detail" aria-label="닫기">‹</button>
-          <span>${f.m100 ? `별표2 ${esc(f.m100)} · 100처방` : '별표2 목록 외 · 백처방 외'}</span>
+          <span>${f.m100 ? `별표2 ${esc(f.m100)} · 백처방` : '별표2 목록 외 · 백처방 외'}${f.otc ? ' · OTC' : ''}</span>
           <button type="button" data-a="book" data-id="${f.id}" aria-pressed="${booked}" aria-label="내 처방">${booked ? '★' : '☆'}</button>
         </div>
         <h2>${esc(f.name)}<em>${esc(f.hanja)}</em></h2>
@@ -202,7 +203,10 @@
         <div class="sh-sec"><h4>복용 · 기간</h4><p>${esc(f.dose)}<br>${esc(f.period)}</p></div>
         <div class="sh-sec"><h4>응용 · 중단</h4><p>${esc(f.modify)}<br><span class="muted">${esc(f.stop)}</span></p></div>
         <div class="sh-sec warn"><h4>금기 · 주의</h4><p>${esc(f.caution)}</p></div>
-        <div class="sh-sec"><h4>출전 · 100처방</h4><p>${esc(f.src)}<br>${f.m100 ? `별표2 수재 — ${esc(f.m100)}` : '별표2 100처방 목록 외 — 조제 범위 확인'}</p></div>
+        <div class="sh-sec"><h4>출전 · 백처방</h4><p>${esc(f.src)}<br>${f.m100 ? `별표2 수재 — ${esc(f.m100)}` : '별표2 100처방 목록 외 — 조제 범위 확인'}</p></div>
+        <div class="sh-sec"><h4>일반의약품(OTC) 여부</h4><p>${f.otc
+          ? `일반의약품 완제품이 나와 있습니다${f.otcEx && f.otcEx.length ? ` — 예: ${f.otcEx.map(esc).join(' · ')}` : ''}. 처방전 없이 약국에서 살 수 있다는 뜻이며, 복용 전 금기 확인은 그대로 필요합니다.`
+          : '일반의약품 완제품 허가가 확인되지 않았습니다(전문의약품이거나 조제하는 처방).'}${f.otcNote ? `<br><span class="muted">${esc(f.otcNote)}</span>` : ''}</p></div>
         <p class="sh-note">한약조제지침서 별표2는 처방 가감을 인정하지 않습니다(소아·노인 용량 감량만). 이 사전은 학습용이며 진단·처방 도구가 아닙니다.</p>
       </div>
       <div class="sh-foot">
@@ -274,11 +278,13 @@
       renderList(); return;
     }
     if (act === 'only100') { S.only100 = !S.only100; $('#hmonly').classList.toggle('on', S.only100); renderList(); return; }
+    if (act === 'onlyotc') { S.onlyOtc = !S.onlyOtc; $('#hmonlyotc').classList.toggle('on', S.onlyOtc); renderList(); return; }
     if (act === 'reset') {
-      S.syms.clear(); S.hy = ''; S.only100 = false; S.q = ''; S.compare = [];
+      S.syms.clear(); S.hy = ''; S.only100 = false; S.onlyOtc = false; S.q = ''; S.compare = [];
       $('#hmq').value = '';
       root.querySelectorAll('[data-a="hy"]').forEach(b => b.classList.toggle('on', (b.dataset.id || '') === ''));
       $('#hmonly').classList.remove('on');
+      $('#hmonlyotc').classList.remove('on');
       renderPicker(); renderList(); return;
     }
     if (act === 'cmp') {

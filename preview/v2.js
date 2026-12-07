@@ -110,7 +110,7 @@
     let rows = scored
       ? HM.rank(selection())
       : HM.FORMULAS.map((f, i) => ({ f, idx: i, total: 0, matched: [], primaryHits: 0, hanFit: 'mid', alerts: [], stop: false }));
-    rows = rows.filter(r => (!S.only100 || r.f.m100) && (!S.onlyOtc || r.f.otc) && (!S.hy || r.f.hy === S.hy));
+    rows = rows.filter(r => (!S.only100 || r.f.m100) && (!S.onlyOtc || r.f.otc || r.f.otcMod || r.f.otcSame) && (!S.hy || r.f.hy === S.hy));
     const q = S.q.trim();
     if (q) {
       rows = rows.filter(r => [r.f.name, r.f.hanja, r.f.sub, r.f.signature, r.f.core, r.f.cat]
@@ -189,7 +189,7 @@
       <div class="sh-head">
         <div class="sh-nav">
           <button type="button" data-a="close-detail" aria-label="닫기">‹</button>
-          <span>${f.m100 ? `별표2 ${esc(f.m100)} · 백처방` : '별표2 목록 외 · 백처방 외'}${f.otc ? ' · OTC' : ''}</span>
+          <span>${f.m100 ? `별표2 ${esc(f.m100)} · 백처방` : '별표2 목록 외 · 백처방 외'}${f.otc ? ' · OTC' : f.otcMod ? ' · 가미·변방 OTC' : f.otcSame ? ' · 동일 구성 OTC' : ''}</span>
           <button type="button" data-a="book" data-id="${f.id}" aria-pressed="${booked}" aria-label="내 처방">${booked ? '★' : '☆'}</button>
         </div>
         <h2>${esc(f.name)}<em>${esc(f.hanja)}</em></h2>
@@ -206,7 +206,11 @@
         <div class="sh-sec"><h4>출전 · 백처방</h4><p>${esc(f.src)}<br>${f.m100 ? `별표2 수재 — ${esc(f.m100)}` : '별표2 100처방 목록 외 — 조제 범위 확인'}</p></div>
         <div class="sh-sec"><h4>일반의약품(OTC) 여부</h4><p>${f.otc
           ? `일반의약품 완제품이 나와 있습니다${f.otcEx && f.otcEx.length ? ` — 예: ${f.otcEx.map(esc).join(' · ')}` : ''}. 처방전 없이 약국에서 살 수 있다는 뜻이며, 복용 전 금기 확인은 그대로 필요합니다.`
-          : '일반의약품 완제품 허가가 확인되지 않았습니다(전문의약품이거나 조제하는 처방).'}${f.otcNote ? `<br><span class="muted">${esc(f.otcNote)}</span>` : ''}</p></div>
+          : f.otcMod
+            ? `<b>가미·변방으로 일반의약품 있음</b> — 원방 〈${esc(f.name)}〉 그대로의 완제품은 없고, 가미·변방(${f.otcMod.map(esc).join(' · ')})으로 나와 있습니다. 가미·변방은 구성이 달라 원방과 같은 처방으로 보지 않습니다.`
+            : f.otcSame
+              ? `<b>동일 구성 OTC</b> — 구성이 같은 완제품이 다른 이름·제형(${f.otcSame.map(esc).join(' · ')})으로 일반의약품에 나와 있습니다.`
+              : '일반의약품 완제품 허가가 확인되지 않았습니다(전문의약품이거나 조제하는 처방).'}${f.otcNote ? `<br><span class="muted">${esc(f.otcNote)}</span>` : ''}</p></div>
         <p class="sh-note">한약조제지침서 별표2는 처방 가감을 인정하지 않습니다(소아·노인 용량 감량만). 이 사전은 학습용이며 진단·처방 도구가 아닙니다.</p>
       </div>
       <div class="sh-foot">
@@ -278,13 +282,21 @@
       renderList(); return;
     }
     if (act === 'only100') { S.only100 = !S.only100; $('#hmonly').classList.toggle('on', S.only100); renderList(); return; }
-    if (act === 'onlyotc') { S.onlyOtc = !S.onlyOtc; $('#hmonlyotc').classList.toggle('on', S.onlyOtc); renderList(); return; }
+    if (act === 'onlyotc') {
+      S.onlyOtc = !S.onlyOtc;
+      const b = $('#hmonlyotc');
+      b.classList.toggle('on', S.onlyOtc);
+      b.textContent = S.onlyOtc ? 'OTC만 · 가미·변방 포함' : 'OTC만';
+      b.setAttribute('aria-pressed', String(S.onlyOtc));
+      renderList(); return;
+    }
     if (act === 'reset') {
       S.syms.clear(); S.hy = ''; S.only100 = false; S.onlyOtc = false; S.q = ''; S.compare = [];
       $('#hmq').value = '';
       root.querySelectorAll('[data-a="hy"]').forEach(b => b.classList.toggle('on', (b.dataset.id || '') === ''));
       $('#hmonly').classList.remove('on');
       $('#hmonlyotc').classList.remove('on');
+      $('#hmonlyotc').textContent = 'OTC만';
       renderPicker(); renderList(); return;
     }
     if (act === 'cmp') {

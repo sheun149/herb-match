@@ -100,6 +100,8 @@
 .hm .bd-out { background: #FEF3E2; color: #A0560C; }
 .hm .bd-soft { background: #F1F5F9; color: #7A8A9B; font-weight: 600; }
 .hm .bd-otc { background: #E8F1FE; color: #1D4ED8; box-shadow: inset 0 0 0 1px #CFE0FB; }
+.hm .bd-otcvar { background: #F6F9FF; color: #1F5BC4; box-shadow: inset 0 0 0 1px #DBE8FD; }
+.hm .bd-otcsame { background: #F6F8FB; color: #4B5B6E; box-shadow: inset 0 0 0 1px #DCE3EC; }
 .hm-rs { flex: 0 0 auto; width: 47px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding-right: 6px; }
 .hm-rs .num { display: flex; align-items: baseline; gap: 1px; }
 .hm-rs b { font-size: 16px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: #0F766E; line-height: 1; }
